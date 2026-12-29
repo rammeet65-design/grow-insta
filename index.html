@@ -3,26 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Grow Insta Shop">
+  <meta name="description" content="GROW INSTA — a simple social media creative services panel.">
   <title>GROW INSTA | Service Panel</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="shell">
+  <main class="main" id="overview">
+    <header class="topbar paneltop">
+      <a class="brand" href="#overview"><span class="brand-mark">G</span><span>GROW <b>INSTA</b></span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle menu" onclick="document.getElementById('quick-links').classList.toggle('show')">☰</button>
+    </header>
+    <div class="welcome-strip">Welcome to GROW INSTA · Creative Services</div>
+    <nav id="quick-links" class="quick-links">
+      <a href="#overview">Dashboard</a><a href="#requests">Services</a><a href="#planner">Planner</a><a href="#captions">Captions</a>
+    </nav>
 
-    <main class="main" id="overview">
-      <header class="topbar paneltop"><a class="brand" href="#overview"><span class="brand-mark">G</span><span>GROW <b>INSTA</b></span></a><button class="menu-toggle" type="button" onclick="document.getElementById('quick-links').classList.toggle('show')">☰</button></header><div class="welcome-strip">Welcome to GROW INSTA · Creative Services</div><nav id="quick-links" class="quick-links"><a href="#requests">Services</a><a href="#planner">Planner</a><a href="#captions">Captions</a><a href="#admin">Admin</a></nav>
-      <section class="auth-bar panel"><div><strong>Account & Admin</strong><p id="auth-message">Sign in with your email to access the secure admin area.</p></div><form id="auth-form" class="auth-form"><input name="email" type="email" placeholder="Your email address" required><button class="button" type="submit">Send sign-in link</button></form><button id="signout-button" class="delete" type="button" hidden>Sign out</button></section>
-      <section class="welcome"><div><p class="eyebrow light">MAKE EVERY POST COUNT</p><h2>Your ideas,<br>made real.</h2><p>Request creative services, plan content, and manage your work in one place.</p><a class="button button-light" href="#requests">Explore services <span>↗</span></a></div><div class="welcome-art" aria-hidden="true"><div class="art-card card-one">✦<small>CREATE</small></div><div class="art-card card-two">↗<small>GROW</small></div><div class="art-orbit"></div></div></section>
-      <section class="stats"><article class="stat"><span>PLANNED POSTS</span><strong id="post-count">0</strong><small>In your content planner</small></article><article class="stat"><span>SAVED CAPTIONS</span><strong id="caption-count">0</strong><small>Ideas ready to use</small></article><article class="stat"><span>OPEN REQUESTS</span><strong id="request-count">0</strong><small>Creative tasks in progress</small></article></section>
-      <section class="section" id="planner"><div class="section-heading"><div><p class="eyebrow">STAY CONSISTENT</p><h2>Content planner</h2></div><span class="section-tag">01 / PLAN</span></div><form id="plan-form" class="panel form-grid"><label>Post title<input name="title" placeholder="e.g. Behind the scenes" required maxlength="100"></label><label>Platform<select name="platform"><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Other</option></select></label><label>Schedule date<input name="date" type="date"></label><label>Status<select name="status"><option>Planned</option><option>Draft</option><option>Published</option></select></label><label class="full">Notes<textarea name="notes" placeholder="Add a reminder or post idea..." rows="2"></textarea></label><div class="full form-actions"><button class="button" type="submit">＋ Add to planner</button></div></form><div id="plans-list" class="item-list"></div></section>
-      <section class="section" id="captions"><div class="section-heading"><div><p class="eyebrow">WORDS THAT CONNECT</p><h2>Caption library</h2></div><span class="section-tag">02 / WRITE</span></div><form id="caption-form" class="panel"><label>New caption<textarea name="caption" placeholder="Write a caption idea..." rows="3" required maxlength="1500"></textarea></label><label>Tags <span class="muted">(optional)</span><input name="tags" placeholder="launch, tips, community"></label><div class="form-actions"><button class="button" type="submit">＋ Save caption</button></div></form><div id="captions-list" class="item-list"></div></section>
-      <section class="section" id="requests"><div class="section-heading"><div><p class="eyebrow">BRING IDEAS TO LIFE</p><h2>Book a creative service</h2></div><span class="section-tag">03 / CREATE</span></div><form id="request-form" class="panel form-grid"><label>Search category / service<input id="service-search" placeholder="Type to search..." autocomplete="off"></label><label>Category<select name="category" id="service-category"><option>Professional Website Development</option><option>Social Media Content</option><option>Video & Reel Editing</option><option>Graphic Design</option></select></label><label>Services<select name="service" id="service-choice"><option>Business Website Design</option><option>Landing Page Design</option></select></label><label>Project title<input name="title" placeholder="What do you need?" required maxlength="100"></label><label class="full">Description<textarea name="details" placeholder="Describe your requirements, references and preferred style..." rows="4"></textarea></label><div class="full notice"><strong>ℹ️ Booking & pricing notice</strong><p>This is an inquiry form only. No payment is collected here. Review the request with a parent/guardian or account owner before agreeing to paid work.</p></div><div class="full form-actions"><button class="button" type="submit">＋ Submit service request</button></div></form><div id="requests-list" class="item-list"></div></section>
-      <section class="section admin-section" id="admin" hidden><div class="section-heading"><div><p class="eyebrow">PRIVATE WORKSPACE</p><h2>Admin dashboard</h2></div><span class="section-tag">ADMIN ONLY</span></div><p class="muted" id="admin-message">Admin access is restricted to accounts with the server-managed app_metadata role.</p><div class="stats"><article class="stat"><span>ALL PLANNED POSTS</span><strong id="admin-plans">—</strong></article><article class="stat"><span>ALL CAPTION IDEAS</span><strong id="admin-captions">—</strong></article><article class="stat"><span>ALL DESIGN REQUESTS</span><strong id="admin-requests">—</strong></article></div><div class="panel"><h3>Recent design requests</h3><div id="admin-request-list" class="item-list"></div></div></section>
-      <footer>GROW INSTA <span>·</span> A SIMPLE SPACE FOR BETTER CONTENT <span class="footer-note">Starter preview · data saved in this browser</span></footer>
-    </main>
-  </div>
+    <section class="panel-dashboard" aria-label="Dashboard">
+      <a class="primary-action" href="#requests">＋ New Service Request</a>
+      <article class="dash-card"><span class="dash-icon">👤</span><div><strong>Guest Member</strong><small>Welcome to your GROW INSTA panel</small></div></article>
+      <article class="dash-card"><span class="dash-icon">🗓️</span><div><strong id="post-count">0</strong><small>Content Plans Created</small></div></article>
+      <article class="dash-card"><span class="dash-icon">✍️</span><div><strong id="caption-count">0</strong><small>Captions Saved</small></div></article>
+      <article class="dash-card"><span class="dash-icon">📩</span><div><strong id="request-count">0</strong><small>Service Requests</small></div></article>
+      <div class="dash-actions"><a href="#planner">CONTENT PLANNER</a><a href="#captions">CAPTION LIBRARY</a></div>
+      <p class="dashboard-note">Your entries are saved on this device only.</p>
+    </section>
+
+    <section class="section" id="requests">
+      <div class="section-heading"><div><p class="eyebrow">BRING IDEAS TO LIFE</p><h2>New Service Request</h2></div><span class="section-tag">01 / CREATE</span></div>
+      <form id="request-form" class="panel form-grid">
+        <label>Search category / service<input id="service-search" placeholder="Type to search..." autocomplete="off"></label>
+        <label>Category<select name="category" id="service-category"><option>Social Media Content</option><option>Video & Reel Editing</option><option>Graphic Design</option><option>Professional Website Development</option></select></label>
+        <label>Service<select name="service" id="service-choice"></select></label>
+        <label>Project title<input name="title" placeholder="What do you need?" required maxlength="100"></label>
+        <label class="full">Description<textarea name="details" placeholder="Describe your requirements..." rows="4"></textarea></label>
+        <div class="full notice"><strong>Service information</strong><p>Requests are saved in this browser only. This panel offers creative and genuine content services, not artificial followers, likes or views.</p></div>
+        <div class="full form-actions"><button class="button" type="submit">＋ Submit Service Request</button></div>
+      </form>
+      <div id="requests-list" class="item-list"></div>
+    </section>
+
+    <section class="section" id="planner">
+      <div class="section-heading"><div><p class="eyebrow">STAY CONSISTENT</p><h2>Content Planner</h2></div><span class="section-tag">02 / PLAN</span></div>
+      <form id="plan-form" class="panel form-grid">
+        <label>Post title<input name="title" placeholder="e.g. Behind the scenes" required maxlength="100"></label>
+        <label>Platform<select name="platform"><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Other</option></select></label>
+        <label>Schedule date<input name="date" type="date"></label>
+        <label>Status<select name="status"><option>Planned</option><option>Draft</option><option>Published</option></select></label>
+        <label class="full">Notes<textarea name="notes" placeholder="Add a reminder or post idea..." rows="2"></textarea></label>
+        <div class="full form-actions"><button class="button" type="submit">＋ Add to Planner</button></div>
+      </form>
+      <div id="plans-list" class="item-list"></div>
+    </section>
+
+    <section class="section" id="captions">
+      <div class="section-heading"><div><p class="eyebrow">WORDS THAT CONNECT</p><h2>Caption Library</h2></div><span class="section-tag">03 / WRITE</span></div>
+      <form id="caption-form" class="panel">
+        <label>New caption<textarea name="caption" placeholder="Write a caption idea..." rows="3" required maxlength="1500"></textarea></label>
+        <label>Tags <span class="muted">(optional)</span><input name="tags" placeholder="launch, tips, community"></label>
+        <div class="form-actions"><button class="button" type="submit">＋ Save Caption</button></div>
+      </form>
+      <div id="captions-list" class="item-list"></div>
+    </section>
+    <footer>GROW INSTA <span>·</span> A SIMPLE SPACE FOR BETTER CONTENT <span class="footer-note">Browser-only website</span></footer>
+  </main>
 </body>
 </html>
