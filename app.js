@@ -74,3 +74,25 @@ if(sb&&authForm){
   sb.auth.onAuthStateChange(()=>{setTimeout(loadAdmin,0)});
   loadAdmin();
 }
+
+const serviceMap={
+  'Professional Website Development':['Business Website Design','Landing Page Design','Portfolio Website','Website Updates'],
+  'Social Media Content':['Content Calendar','Caption Writing','Post Ideas','Profile Branding'],
+  'Video & Reel Editing':['Short-form Video Editing','Reel Cover Design','Video Subtitles'],
+  'Graphic Design':['Social Media Post Design','Thumbnail Design','Poster Design','Brand Kit']
+};
+const categorySelect=document.getElementById('service-category');
+const serviceSelect=document.getElementById('service-choice');
+const searchInput=document.getElementById('service-search');
+function refreshServices(){
+  if(!categorySelect||!serviceSelect)return;
+  const options=serviceMap[categorySelect.value]||[];
+  serviceSelect.innerHTML=options.map(v=>'<option>'+safe(v)+'</option>').join('');
+}
+categorySelect?.addEventListener('change',refreshServices);
+searchInput?.addEventListener('input',()=>{
+  const q=searchInput.value.trim().toLowerCase();
+  const match=Object.entries(serviceMap).find(([cat,items])=>cat.toLowerCase().includes(q)||items.some(v=>v.toLowerCase().includes(q)));
+  if(match&&q){categorySelect.value=match[0];refreshServices();const found=match[1].find(v=>v.toLowerCase().includes(q));if(found)serviceSelect.value=found;}
+});
+refreshServices();
