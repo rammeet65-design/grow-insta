@@ -12,3 +12,65 @@ el('caption-form').addEventListener('submit',e=>{e.preventDefault();const f=new 
 el('request-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);data.requests.unshift({id:id(),title:f.get('title'),details:f.get('details'),status:'new'});e.currentTarget.reset();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(!b)return;const kind=b.dataset.kind;data[kind]=data[kind].filter(x=>x.id!==b.dataset.id);save()});
 render();
+
+// Supabase Auth: publishable key is safe for browser use; RLS protects database rows.
+const SUPABASE_URL='https://dnvejrnahzemfkzpbioj.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_u23aCTGWnSygd-tCf_fzJw_sfGEXCbp';
+const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const authForm=document.getElementById('auth-form');
+const authMessage=document.getElementById('auth-message');
+const signoutButton=document.getElementById('signout-button');
+const adminSection=document.getElementById('admin');
+const adminMessage=document.getElementById('admin-message');
+if(sb&&authForm){
+  authForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const email=new FormData(authForm).get('email');
+    authMessage.textContent='Sending secure sign-in link…';
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});
+    authMessage.textContent=error?error.message:'Check your email for the secure sign-in link.';
+  });
+  signoutButton.addEventListener('click',async()=>{
+    await sb.auth.signOut();
+    adminSection.hidden=true;
+    authForm.hidden=false;
+    signoutButton.hidden=true;
+    authMessage.textContent='Signed out.';
+  });
+  async function loadAdmin(){
+    const {data:{user},error}=await sb.auth.getUser();
+    if(error||!user){
+      adminSection.hidden=true;
+      authForm.hidden=false;
+      signoutButton.hidden=true;
+      return;
+    }
+    authForm.hidden=true;
+    signoutButton.hidden=false;
+    const isAdmin=user.app_metadata?.role==='admin';
+    if(!isAdmin){
+      adminSection.hidden=true;
+      authMessage.textContent='Signed in. Admin access has not been assigned to this account.';
+      return;
+    }
+    authMessage.textContent='Signed in with administrator access.';
+    adminSection.hidden=false;
+    adminMessage.textContent='Live database overview — access is enforced by Supabase Row Level Security.';
+    const [plans,captions,requests]=await Promise.all([
+      sb.from('content_plans').select('id',{count:'exact',head:true}),
+      sb.from('caption_ideas').select('id',{count:'exact',head:true}),
+      sb.from('design_requests').select('id,title,details,status,created_at',{count:'exact'}).order('created_at',{ascending:false}).limit(8)
+    ]);
+    if(plans.error||captions.error||requests.error){
+      adminMessage.textContent='Could not load admin data: '+(plans.error||captions.error||requests.error).message;
+      return;
+    }
+    document.getElementById('admin-plans').textContent=plans.count??0;
+    document.getElementById('admin-captions').textContent=captions.count??0;
+    document.getElementById('admin-requests').textContent=requests.count??0;
+    const target=document.getElementById('admin-request-list');
+    target.innerHTML=requests.data.length?requests.data.map(r=>'<article class="item"><div><strong>'+safe(r.title)+'</strong><p>'+safe(r.details)+'</p><small>'+safe(r.status)+'</small></div></article>').join(''):'<p class="muted">No requests yet.</p>';
+  }
+  sb.auth.onAuthStateChange(()=>{setTimeout(loadAdmin,0)});
+  loadAdmin();
+}
