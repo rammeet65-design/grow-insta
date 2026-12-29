@@ -7,3 +7,29 @@
 
 /* Compact red-and-white mobile service-panel dashboard */
 body{background:#fff7f7}.sidebar{display:none}.main{margin:0 auto;max-width:620px;padding:0 16px 28px}.paneltop{margin:0 -16px;padding:15px 18px;border:0;border-bottom:1px solid #f0dfe2;border-radius:0;background:#fff}.brand{font-size:17px}.brand-mark{border-radius:50%;width:32px;height:32px}.menu-toggle{border:0;background:transparent;color:#c92e4a;font-size:22px}.welcome-strip{background:#c92e4a;color:#fff;text-align:center;padding:9px 12px;font-size:11px;font-weight:700}.quick-links{display:none;background:#fff;padding:10px;gap:8px;justify-content:space-around}.quick-links.show{display:flex}.quick-links a{color:#c92e4a;text-decoration:none;font-size:11px;font-weight:700}.auth-bar{margin:14px 0}.panel-dashboard{display:grid;gap:10px;margin:15px 0 30px}.primary-action{display:block;text-align:center;background:#d52f4b;color:#fff;text-decoration:none;padding:13px;border-radius:9px;font-weight:700;font-size:13px;box-shadow:0 4px 10px #d52f4b22}.dash-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #f1e4e6;border-radius:11px;padding:13px;box-shadow:0 3px 9px #7a33400c}.dash-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;border:1.5px solid #d34a60;border-radius:50%;font-size:18px}.dash-card strong{display:block;color:#c92e4a;font-size:14px;font-weight:800}.dash-card small{display:block;color:#666;font-size:10px;margin-top:3px}.dash-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-actions a{background:#22b66a;color:#fff;text-align:center;padding:12px 5px;border-radius:9px;text-decoration:none;font-size:11px;font-weight:700}.dash-actions a+ a{background:#d52f4b}.dashboard-note{font-size:10px;color:#876a70;text-align:center;margin:2px}.section{scroll-margin-top:12px}.section-heading h2{color:#c92e4a}.section-tag{background:#fff0f2;color:#b9213d}.notice{background:#fff4f5}@media(min-width:761px){.main{padding-top:0}.paneltop{margin:0 -16px}.panel-dashboard{max-width:520px;margin:16px auto 32px}.auth-bar{max-width:520px;margin:14px auto}.section{max-width:520px;margin-left:auto;margin-right:auto}.topbar{max-width:520px;margin-left:auto;margin-right:auto}}
+
+/* Unique Aurora theme: midnight navy, electric violet and aqua */
+:root{--ink:#17233b;--muted:#8492aa;--green:#6d5dfc;--lime:#b9fff2;--paper:#f4f6ff;--line:#e2e7f5;--white:#fff}
+body{background:#f4f6ff;color:#17233b}
+.brand b{color:#6657ed}.brand-mark{background:linear-gradient(135deg,#6557ef,#24c9c2);color:#fff}
+.welcome-strip{background:linear-gradient(100deg,#5144d8,#168f9b)}
+.primary-action{background:linear-gradient(100deg,#6154ed,#277fc8);box-shadow:0 5px 14px #6557ed30}
+.dash-card{border-color:#e3e8fa;box-shadow:0 5px 16px #273b6b0b}
+.dash-icon{border-color:#766cf0;background:#f2f0ff}
+.dash-card strong{color:#5548d5}
+.dash-actions a{background:linear-gradient(100deg,#168f9b,#24b8a8)}
+.dash-actions a+a{background:linear-gradient(100deg,#6154ed,#8870f5)}
+.quick-links a{color:#5548d5}
+.menu-toggle{color:#5548d5}
+.section-heading h2{color:#28365a}
+.section-tag,.preview-pill{background:#ecebff;color:#5c50d7}
+.panel{border-color:#e2e7f5}
+.panel input:focus,.panel select:focus,.panel textarea:focus{border-color:#7164f0}
+.button{background:linear-gradient(100deg,#6154ed,#277fc8)}
+.button-light{background:#b9fff2;color:#17394b}
+.notice{background:#f0faff;border-color:#d7eff7;color:#28566b}
+.notice p{color:#527184}
+.nav-link.active,.nav-link:hover{background:#eeedff;color:#594edb}
+.status-dot{background:#21b9ae}
+.sidebar{border-right-color:#e2e7f5}
+footer span{color:#24aaa9}
