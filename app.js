@@ -9,7 +9,7 @@ function render(){el('post-count').textContent=data.plans.length;el('caption-cou
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 el('plan-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);data.plans.unshift({id:id(),title:f.get('title'),platform:f.get('platform'),date:f.get('date'),status:f.get('status'),notes:f.get('notes')});e.currentTarget.reset();save()});
 el('caption-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);data.captions.unshift({id:id(),caption:f.get('caption'),tags:f.get('tags')});e.currentTarget.reset();save()});
-el('request-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);data.requests.unshift({id:id(),title:f.get('title'),details:f.get('details'),status:'new'});e.currentTarget.reset();save()});
+el('request-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);data.requests.unshift({id:id(),title:f.get('title'),details:'Category: '+f.get('category')+' · Service: '+f.get('service')+'\n'+f.get('details'),status:'new'});e.currentTarget.reset();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(!b)return;const kind=b.dataset.kind;data[kind]=data[kind].filter(x=>x.id!==b.dataset.id);save()});
 render();
 
