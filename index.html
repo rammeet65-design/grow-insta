@@ -4,28 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Grow Insta Shop">
-  <title>Grow Insta | Creative Services</title>
+  <title>GROW INSTA | Service Panel</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <div class="shell">
-    <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">G</span><span>GROW <b>INSTA</b></span></a>
-      <p class="eyebrow">WORKSPACE</p>
-      <nav>
-        <a class="nav-link active" href="#overview">◫ <span>Overview</span></a>
-        <a class="nav-link" href="#planner">▦ <span>Content planner</span></a>
-        <a class="nav-link" href="#captions">✎ <span>Caption library</span></a>
-        <a class="nav-link" href="#requests">◇ <span>Design requests</span></a>
-        <a class="nav-link" href="#admin">⚙ <span>Admin</span></a>
-      </nav>
-      <div class="sidebar-note"><span class="status-dot"></span> Your creative space<br><small>Plan consistently. Grow thoughtfully.</small></div>
-      <div class="sidebar-foot">GROW INSTA <span>·</span> STARTER</div>
-    </aside>
+
     <main class="main" id="overview">
-      <header class="topbar"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Service dashboard</h1></div><span class="preview-pill">STARTER PREVIEW</span></header>
+      <header class="topbar paneltop"><a class="brand" href="#overview"><span class="brand-mark">G</span><span>GROW <b>INSTA</b></span></a><button class="menu-toggle" type="button" onclick="document.getElementById('quick-links').classList.toggle('show')">☰</button></header><div class="welcome-strip">Welcome to GROW INSTA · Creative Services</div><nav id="quick-links" class="quick-links"><a href="#requests">Services</a><a href="#planner">Planner</a><a href="#captions">Captions</a><a href="#admin">Admin</a></nav>
       <section class="auth-bar panel"><div><strong>Account & Admin</strong><p id="auth-message">Sign in with your email to access the secure admin area.</p></div><form id="auth-form" class="auth-form"><input name="email" type="email" placeholder="Your email address" required><button class="button" type="submit">Send sign-in link</button></form><button id="signout-button" class="delete" type="button" hidden>Sign out</button></section>
       <section class="welcome"><div><p class="eyebrow light">MAKE EVERY POST COUNT</p><h2>Your ideas,<br>made real.</h2><p>Request creative services, plan content, and manage your work in one place.</p><a class="button button-light" href="#requests">Explore services <span>↗</span></a></div><div class="welcome-art" aria-hidden="true"><div class="art-card card-one">✦<small>CREATE</small></div><div class="art-card card-two">↗<small>GROW</small></div><div class="art-orbit"></div></div></section>
       <section class="stats"><article class="stat"><span>PLANNED POSTS</span><strong id="post-count">0</strong><small>In your content planner</small></article><article class="stat"><span>SAVED CAPTIONS</span><strong id="caption-count">0</strong><small>Ideas ready to use</small></article><article class="stat"><span>OPEN REQUESTS</span><strong id="request-count">0</strong><small>Creative tasks in progress</small></article></section>
