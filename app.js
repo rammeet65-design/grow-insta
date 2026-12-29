@@ -22,6 +22,9 @@ el('caption-form').addEventListener('submit',e=>{e.preventDefault();const f=new 
 el('request-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);data.requests.unshift({id:makeId(),title:f.get('title'),details:'Category: '+f.get('category')+' · Service: '+f.get('service')+'\n'+f.get('details')});e.currentTarget.reset();refreshServices();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(!b)return;const kind=b.dataset.kind;data[kind]=data[kind].filter(x=>x.id!==b.dataset.id);save()});
 const serviceMap={
+  'Instagram Likes':['Like-worthy Post Design','Engagement Caption & CTA','Genuine Community Engagement Plan'],
+  'Instagram Followers':['Organic Followers Growth Strategy','Profile Optimization','Audience Research & Content Plan'],
+  'Instagram Views':['Reel Reach Strategy','Reel Editing','Reel Hook & Cover Design'],
   'Social Media Content':['Content Calendar','Caption Writing','Post Ideas','Profile Branding'],
   'Video & Reel Editing':['Short-form Video Editing','Reel Cover Design','Video Subtitles'],
   'Graphic Design':['Social Media Post Design','Thumbnail Design','Poster Design','Brand Kit'],
