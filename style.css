@@ -33,3 +33,15 @@ body{background:#f4f6ff;color:#17233b}
 .status-dot{background:#21b9ae}
 .sidebar{border-right-color:#e2e7f5}
 footer span{color:#24aaa9}
+
+/* Reference-matched panel layout and red-white palette */
+body{background:#fff7f8;color:#30252a}.welcome-strip{background:#d92f4d;color:#fff}.brand b,.dash-card strong{color:#cf2c49}.brand-mark{background:#cf2c49}
+.panel-dashboard{display:grid;gap:10px;margin:16px auto 28px;max-width:520px}
+.primary-action{display:block;text-align:center;background:#d92f4d;color:white;text-decoration:none;padding:13px;border-radius:9px;font-weight:700;font-size:13px;box-shadow:0 4px 10px #d92f4d22}
+.dash-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #f0e2e5;border-radius:11px;padding:13px;box-shadow:0 3px 10px #642a380d}
+.dash-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;border:1.5px solid #d34a60;border-radius:50%;font-size:18px;background:#fff}
+.dash-card strong{display:block;font-size:14px;font-weight:800}.dash-card small{display:block;color:#70666a;font-size:10px;margin-top:3px}
+.dash-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-actions a{background:#20b96b;color:#fff;text-align:center;padding:12px 5px;border-radius:9px;text-decoration:none;font-size:10px;font-weight:800}.dash-actions a+a{background:#d92f4d}
+.section-heading h2{color:#c92f4b}.section-tag{background:#fff0f2;color:#bd2843}.button{background:#d92f4d}.quick-links a,.menu-toggle{color:#c92f4d}
+.notice{background:#fff4f5;border-color:#f3d8dd;color:#713140}
+@media(min-width:761px){.main{max-width:620px}.panel-dashboard{max-width:520px}.auth-bar{max-width:520px;margin-left:auto;margin-right:auto}}
