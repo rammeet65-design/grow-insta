@@ -45,3 +45,28 @@ body{background:#fff7f8;color:#30252a}.welcome-strip{background:#d92f4d;color:#f
 .section-heading h2{color:#c92f4b}.section-tag{background:#fff0f2;color:#bd2843}.button{background:#d92f4d}.quick-links a,.menu-toggle{color:#c92f4d}
 .notice{background:#fff4f5;border-color:#f3d8dd;color:#713140}
 @media(min-width:761px){.main{max-width:620px}.panel-dashboard{max-width:520px}.auth-bar{max-width:520px;margin-left:auto;margin-right:auto}}
+
+
+/* Screenshot-inspired INSTA GROW login page */
+.login-screen{min-height:100vh;background:#eaf0f3;color:#20313f;padding-bottom:38px;overflow:hidden;position:relative}
+.login-header{height:105px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 900px)/2));}
+.login-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1d2d3b;font:900 25px Manrope,sans-serif;font-style:italic;letter-spacing:-1.5px;text-shadow:1px 2px 0 #b9c5ce}
+.login-brand b{color:#f36a13}.login-brand-mark{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ff6b13,#e51c44 55%,#1769ca);border:3px solid #172b3b;color:#fff;font-size:17px;text-shadow:none}
+.login-menu{border:0;background:none;color:#718391;font-size:34px}
+.login-marquee{background:#405667;color:#fff;padding:20px 12px;text-align:center;font-size:clamp(12px,2.5vw,22px);font-weight:800;white-space:nowrap;overflow:hidden}
+.login-hero{max-width:920px;margin:0 auto;padding:76px 20px 30px;text-align:center;background:radial-gradient(circle at 10% 25%,#fff 0 3px,transparent 4px),radial-gradient(circle at 80% 75%,#fff 0 5px,transparent 6px)}
+.login-hero h1{font:900 clamp(36px,7.5vw,76px)/1.18 Manrope,sans-serif;letter-spacing:-3px;margin:0;color:#1f303d;text-shadow:0 4px 5px #23374622}
+.login-hero h1 span{color:#ff741a}.login-hero h1 b{color:#e6292d}.login-hero p{font:900 clamp(14px,2.6vw,25px)/1.7 Manrope,sans-serif;margin:26px 0 34px}.login-hero p strong{color:#e3292e}.login-hero p em{color:#16c83e;font-style:normal}
+.social-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:780px;margin:0 auto}
+.social-tiles>div{min-height:155px;background:#fff;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 4px 16px #263a4810}
+.social-tiles i{font-style:normal;font-size:58px;line-height:1;font-weight:900}.social-tiles b{font:800 17px Manrope,sans-serif;color:#39485b}
+.instagram-mark{color:#ed2876}.facebook-mark{display:grid;place-items:center;width:65px;height:65px;border-radius:50%;background:#1267ee;color:#fff}.youtube-mark{display:grid;place-items:center;width:76px;height:50px;border-radius:13px;background:#f00;color:#fff;font-size:30px!important}.x-mark{color:#050505}
+.login-card{max-width:780px;margin:14px auto 0;background:#fff;border-radius:38px 38px 0 0;padding:44px 38px 30px;display:grid;gap:18px;position:relative;box-shadow:0 8px 35px #25394a10}
+.login-card h2{font:800 25px Manrope;margin:0 0 2px}.login-card>label{display:grid;gap:10px;font:600 17px Manrope;color:#243645}.login-card input[type=email],.login-card input[type=password],.login-card input[type=text]{width:100%;height:72px;border:2px solid #e0e5e9;border-radius:22px;background:#f8fafb;padding:0 20px;font:17px Manrope;outline:none}.login-card input:focus{border-color:#9bb1c1}
+.login-options{display:flex;justify-content:flex-end;margin-top:-10px}.login-options button,.auth-switch button{border:0;background:none;color:#43596b;font:600 15px Manrope;cursor:pointer}
+.remember-row{display:flex!important;align-items:center;gap:12px!important;font-size:17px!important}.remember-row input{width:20px;height:20px;accent-color:#405667}
+.sign-in-button{height:72px;border:0;border-radius:20px;background:#405667;color:#fff;font:900 22px Manrope;cursor:pointer;box-shadow:0 5px 0 #293d4b}
+.whatsapp-button{position:absolute;right:12px;bottom:22px;transform:translateY(-8px);border:0;border-radius:40px;background:#16bd4d;color:#fff;padding:17px 22px;font:700 16px Manrope;cursor:pointer;box-shadow:0 4px 12px #183d2720}
+.whatsapp-button span{font-size:25px;vertical-align:middle;margin-right:8px}.auth-switch{margin:5px 0 0;text-align:center;font-size:13px;color:#647485}.auth-switch button{color:#d92f4d;font-weight:800}.auth-message{min-height:18px;margin:0;text-align:center;font-size:12px;color:#43596b}.auth-message.error{color:#c62828}.auth-message.success{color:#167b3c}.auth-footnote{text-align:center;color:#8b99a4;font-size:10px}
+#logout-btn{border:0;border-radius:7px;background:#f1f3f8;color:#41566a;padding:8px 12px;font-weight:700}
+@media(max-width:600px){.login-header{height:88px;padding:0 20px}.login-brand{font-size:21px}.login-hero{padding:54px 14px 20px}.login-hero h1{letter-spacing:-1.5px}.social-tiles{gap:8px}.social-tiles>div{min-height:118px;border-radius:20px}.social-tiles i{font-size:43px}.social-tiles b{font-size:12px}.login-card{margin:12px 14px 0;padding:28px 20px 26px;border-radius:28px}.login-card>label{font-size:15px}.login-card input[type=email],.login-card input[type=password],.login-card input[type=text]{height:60px;border-radius:17px}.sign-in-button{height:62px}.whatsapp-button{position:static;transform:none;justify-self:center;margin-top:-8px;padding:12px 18px}.login-options button{font-size:13px}.remember-row{font-size:15px!important}}
