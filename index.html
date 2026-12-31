@@ -7,21 +7,52 @@
   <title>GROW INSTA | Service Panel</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script type="module" src="auth.js"></script>
 </head>
 <body>
-  <main class="main" id="overview">
+  <section class="login-screen" id="auth-screen">
+    <header class="login-header">
+      <a class="login-brand" href="#"><span class="login-brand-mark">IG</span><span>INSTA <b>GROW</b></span></a>
+      <button class="login-menu" type="button" aria-label="Menu">☰</button>
+    </header>
+    <div class="login-marquee">Welcome to INSTA GROW PANEL · Welcome to INSTA GROW PANEL</div>
+    <div class="login-hero">
+      <h1><span>SMM</span> Panel, A<br><span>Main</span> Provider<br><span>Panel.</span> <b>IS LIVE</b></h1>
+      <p>WE HAVE <strong>EVERYTHING</strong> YOU NEED TO RUN<br><em>SUCCESSFUL</em> SOCIAL MEDIA ACCOUNTS</p>
+      <div class="social-tiles" aria-label="Social media platforms">
+        <div><i class="instagram-mark">◎</i><b>Instagram</b></div>
+        <div><i class="facebook-mark">f</i><b>Facebook</b></div>
+        <div><i class="youtube-mark">▶</i><b>YouTube</b></div>
+        <div><i class="x-mark">𝕏</i><b>Twitter</b></div>
+      </div>
+    </div>
+    <form id="auth-form" class="login-card">
+      <h2 id="auth-title">Login</h2>
+      <label id="signup-name-wrap" hidden>Username<input id="signup-name" type="text" autocomplete="nickname" maxlength="40" placeholder="Enter your username"></label>
+      <label>Email / Username<input id="auth-email" type="email" autocomplete="username" required placeholder="Enter your email address"></label>
+      <label>Password<input id="auth-password" type="password" autocomplete="current-password" required minlength="8" placeholder="Enter your password"></label>
+      <div class="login-options"><button id="forgot-password" type="button">Password Lost?</button></div>
+      <label class="remember-row"><input id="remember-me" type="checkbox" checked><span>Remember me</span></label>
+      <button class="sign-in-button" id="auth-submit" type="submit">Sign in</button>
+      <button class="whatsapp-button" id="whatsapp-help" type="button"><span>◉</span> WhatsApp Us</button>
+      <p class="auth-switch"><span id="switch-copy">New here?</span> <button id="switch-mode" type="button">Create an account</button></p>
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+      <small class="auth-footnote">Secure account sign-in powered by Supabase.</small>
+    </form>
+  </section>
+  <main class="main" id="app-content" hidden>
     <header class="topbar paneltop">
-      <a class="brand" href="#overview"><span class="brand-mark">G</span><span>GROW <b>INSTA</b></span></a>
+      <a class="brand" href="#overview"><span class="brand-mark">G</span><span>INSTA <b>GROW</b></span></a>
       <button class="menu-toggle" type="button" aria-label="Toggle menu" onclick="document.getElementById('quick-links').classList.toggle('show')">☰</button>
     </header>
     <div class="welcome-strip">Welcome to GROW INSTA · Creative Services</div>
     <nav id="quick-links" class="quick-links">
-      <a href="#overview">Dashboard</a><a href="#requests">Services</a><a href="#planner">Planner</a><a href="#captions">Captions</a>
+      <a href="#overview">Dashboard</a><a href="#requests">Services</a><a href="#planner">Planner</a><a href="#captions">Captions</a><button id="logout-btn" type="button">Logout</button>
     </nav>
 
     <section class="panel-dashboard" aria-label="Dashboard">
       <a class="primary-action" href="#requests">＋ New Service Request</a>
-      <article class="dash-card"><span class="dash-icon">👤</span><div><strong>Guest Member</strong><small>Welcome to your GROW INSTA panel</small></div></article>
+      <article class="dash-card"><span class="dash-icon">👤</span><div><strong id="member-name">Member</strong><small>Welcome to your GROW INSTA panel</small></div></article>
       <article class="dash-card"><span class="dash-icon">🗓️</span><div><strong id="post-count">0</strong><small>Content Plans Created</small></div></article>
       <article class="dash-card"><span class="dash-icon">✍️</span><div><strong id="caption-count">0</strong><small>Captions Saved</small></div></article>
       <article class="dash-card"><span class="dash-icon">📩</span><div><strong id="request-count">0</strong><small>Service Requests</small></div></article>
@@ -33,7 +64,7 @@
       <div class="section-heading"><div><p class="eyebrow">BRING IDEAS TO LIFE</p><h2>New Service Request</h2></div><span class="section-tag">01 / CREATE</span></div>
       <form id="request-form" class="panel form-grid">
         <label>Search category / service<input id="service-search" placeholder="Type to search..." autocomplete="off"></label>
-        <label>Category<select name="category" id="service-category"><option>Instagram Likes</option><option>Instagram Followers</option><option>Instagram Views</option><option>Social Media Content</option><option>Video & Reel Editing</option><option>Graphic Design</option><option>Professional Website Development</option></select></label>
+        <label>Category<select name="category" id="service-category"><option>Social Media Content</option><option>Organic Growth Strategy</option><option>Profile Audit</option><option>Video & Reel Editing</option><option>Graphic Design</option><option>Professional Website Development</option></select></label>
         <label>Service<select name="service" id="service-choice"></select></label>
         <label>Project title<input name="title" placeholder="What do you need?" required maxlength="100"></label>
         <label class="full">Description<textarea name="details" placeholder="Describe your requirements..." rows="4"></textarea></label>
