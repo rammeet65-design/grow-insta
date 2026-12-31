@@ -28,16 +28,11 @@
     </div>
     <form id="auth-form" class="login-card">
       <h2 id="auth-title">Login</h2>
-      <label id="signup-name-wrap" hidden>Username<input id="signup-name" type="text" autocomplete="nickname" maxlength="40" placeholder="Enter your username"></label>
-      <label>Email / Username<input id="auth-email" type="email" autocomplete="username" required placeholder="Enter your email address"></label>
-      <label>Password<input id="auth-password" type="password" autocomplete="current-password" required minlength="8" placeholder="Enter your password"></label>
-      <div class="login-options"><button id="forgot-password" type="button">Password Lost?</button></div>
-      <label class="remember-row"><input id="remember-me" type="checkbox" checked><span>Remember me</span></label>
-      <button class="sign-in-button" id="auth-submit" type="submit">Sign in</button>
+      <label>Email<input id="auth-email" type="email" autocomplete="email" required placeholder="Enter your email address"></label>
+      <button class="sign-in-button" id="auth-submit" type="submit">Continue</button>
       <button class="whatsapp-button" id="whatsapp-help" type="button"><span>◉</span> WhatsApp Us</button>
-      <p class="auth-switch"><span id="switch-copy">New here?</span> <button id="switch-mode" type="button">Create an account</button></p>
       <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
-      <small class="auth-footnote">Secure account sign-in powered by Supabase.</small>
+      <small class="auth-footnote">Email-only demo entry. No password or email verification.</small>
     </form>
   </section>
   <main class="main" id="app-content" hidden>
